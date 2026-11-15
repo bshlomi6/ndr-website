@@ -432,7 +432,8 @@ svg{ width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.8; st
   transition: transform .5s var(--ease);
 }
 .about-media-frame:hover{ transform: rotate(0deg) scale(1.01); }
-.about-media-frame img{ aspect-ratio: 4/3.4; object-fit:cover; }
+/* פורטרט ולא לרוחב: תמונת המייסד היא צילום אנכי, מסגרת רחבה הייתה חותכת אותו לרצועה */
+.about-media-frame img{ aspect-ratio: 4/5; object-fit:cover; }
 .about-badge{
   position:absolute; bottom:-30px; right: -22px;
   background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
