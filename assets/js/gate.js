@@ -12,7 +12,7 @@
   'use strict';
 
   // גיבוב SHA-256 של הסיסמה. לשינוי הסיסמה: ראו editor/set-password.py
-  const HASH = '10809a2b99e7ac20cbd9591d7f934a5bdfa2c456850535c5fad30c75d1cfdfac';
+  const HASH = 'd2fd472cddfb2d0eed0ab8179af6a65adb23ec3c71c129a847ea03f8506654a3';
   const KEY = 'ndr-gate-ok';
 
   // בעבודה מקומית אין טעם לחסום — זה רק היה מפריע לעורך
