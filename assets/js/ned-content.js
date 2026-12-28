@@ -129,8 +129,10 @@
   function stampTree(root) {
     if (root.nodeType !== 1) return;
 
-    if (root.tagName === 'IMG' && !isSkipped(root)) {
-      stampImage(root);
+    if (root.tagName === 'IMG') {
+      // img בלי src הוא משטח תצוגה שה-JS ממלא (המודאל, הלייטבוקס)
+      // ולא תמונת תוכן. עריכה שלו הייתה שוברת את הצגת הפרויקטים.
+      if (!isSkipped(root) && (root.getAttribute('src') || '').trim()) stampImage(root);
       return;
     }
     if (root.tagName !== 'BODY' && !isSkipped(root) && isEditableText(root)) {

@@ -178,15 +178,40 @@
   /* ===================== חיווט העורך לתוך ה-iframe ===================== */
 
   var EDIT_CSS = [
-    '[data-ned],[data-ned-img]{ cursor:pointer; transition:outline-color .15s, box-shadow .15s; outline:2px dashed transparent; outline-offset:3px; }',
+    // שכבות הגרדיאנט, ה-zoom וה-overlay שפרושות מעל התמונות בולעות את
+    // הלחיצה, ואז היא נוחתת על המעטפת במקום על התמונה שמתחתיה. בתוך
+    // העורך אף שכבה דקורטיבית לא צריכה לקבל לחיצות - רק מה שאפשר לערוך.
+    // html ו-body נשארים בחוץ כדי שהגלילה בתוך המסגרת תמשיך לעבוד
+    'body *, body *::before, body *::after{ pointer-events:none !important; }',
+    '[data-ned], [data-ned-img]{ pointer-events:auto !important; }',
+    // נשארים לחיצים: כרטיס פרויקט (פותח את המודאל), כפתורי סגירה וניווט
+    // בתוכו, והתפריט הנפתח - אחרת אי אפשר להגיע לפריטים שבתוכם
+    'button, [data-project], .nav-dropdown, .nav-dropdown-trigger, .nav-dropdown-panel{ pointer-events:auto !important; }',
+
+    '[data-ned],[data-ned-img]{ cursor:pointer; transition:outline-color .15s, filter .15s; outline:2px dashed transparent; outline-offset:3px; }',
     '[data-ned]:hover,[data-ned-img]:hover{ outline-color:#52c9f0; }',
+    '[data-ned-img]:hover{ filter:brightness(.82); }',
     '[data-ned][contenteditable="true"]{ outline:2px solid #004890; background:rgba(82,201,240,.1); cursor:text; }',
     '[data-ned-changed]{ outline:2px solid #b4690e !important; outline-offset:3px; }',
-    '[data-ned-img]:hover{ filter:brightness(.82); }',
-    '[data-ned-busy]{ opacity:.45; pointer-events:none; }',
-    // קישורים וטפסים מושבתים כדי שהלקוח לא ינווט בטעות מחוץ לעורך
-    'a{ pointer-events:none; } [data-ned]{ pointer-events:auto; }'
+    '[data-ned-busy]{ opacity:.45; pointer-events:none !important; }'
   ].join('\n');
+
+  // מאתר את האלמנט הנערך שמתחת לנקודת הלחיצה. ה-CSS למעלה פותר את רוב
+  // המקרים, וזו רשת ביטחון לכל שכבה שבכל זאת תפסה את הקליק.
+  function hitEditable(doc, e) {
+    var direct = e.target.closest && e.target.closest('[data-ned-img],[data-ned]');
+    if (direct) return direct;
+
+    var stack = doc.elementsFromPoint ? doc.elementsFromPoint(e.clientX, e.clientY) : [];
+    for (var i = 0; i < stack.length; i++) {
+      var hit = stack[i].closest && stack[i].closest('[data-ned-img],[data-ned]');
+      if (hit) return hit;
+    }
+    // מוצא אחרון: אלמנט נערך יחיד בתוך מה שנלחץ
+    var inner = e.target.querySelectorAll
+      ? e.target.querySelectorAll('[data-ned-img],[data-ned]') : [];
+    return inner.length === 1 ? inner[0] : null;
+  }
 
   function wireIframe(doc, win) {
     if (!win.NED) throw new Error('שכבת התוכן לא נטענה');
@@ -196,11 +221,13 @@
     doc.head.appendChild(style);
 
     doc.addEventListener('click', function (e) {
-      var img = e.target.closest('[data-ned-img]');
-      if (img) { e.preventDefault(); e.stopPropagation(); pickImage(img); return; }
+      var target = hitEditable(doc, e);
+      if (!target) return;
+      e.preventDefault();
+      e.stopPropagation();
 
-      var txt = e.target.closest('[data-ned]');
-      if (txt) { e.preventDefault(); e.stopPropagation(); editText(doc, win, txt); }
+      if (target.hasAttribute('data-ned-img')) pickImage(target);
+      else editText(doc, win, target);
     }, true);
 
     // הצגת שינויים שכבר בוצעו בעמוד (למשל אחרי מעבר הלוך-חזור)
