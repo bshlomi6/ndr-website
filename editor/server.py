@@ -170,6 +170,17 @@ class Handler(SimpleHTTPRequestHandler):
         with open(local, "r", encoding="utf-8") as fh:
             html = fh.read()
         rel = os.path.relpath(local, ROOT).replace(os.sep, "/")
+        # ממשק הניהול של הלקוח הוא עורך בפני עצמו - אין להזריק לתוכו
+        # את העורך הצף של הפיתוח, שתי שכבות עריכה זו על זו רק מבלבלות
+        if rel == "admin.html":
+            body = html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.no_store()
+            self.end_headers()
+            self.wfile.write(body)
+            return
         v = _asset_version()
         inject = (
             '<link rel="stylesheet" href="/__editor/editor.css?v=%d">\n'

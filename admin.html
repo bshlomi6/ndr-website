@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ניהול התוכן | נ.ד.ר עבודות צנרת</title>
+<link rel="icon" href="assets/images/logo.svg?v=20260813" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261228">
+</head>
+<body>
+
+<!-- ===================== כניסה ===================== -->
+<div class="login-wrap" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <img src="assets/images/logo.svg" alt="נ.ד.ר עבודות צנרת" class="login-logo"
+         style="filter:brightness(0) saturate(100%) invert(16%) sepia(84%) saturate(2200%) hue-rotate(196deg)">
+    <h1>ניהול התוכן של האתר</h1>
+    <p class="sub">התחברו כדי לערוך טקסטים ולהחליף תמונות</p>
+
+    <div class="field">
+      <label for="email">כתובת אימייל</label>
+      <input type="email" id="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">סיסמה</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">כניסה</button>
+    <div class="login-error" id="loginError"></div>
+  </form>
+</div>
+
+<!-- ===================== העורך ===================== -->
+<div class="app" id="app">
+
+  <div class="topbar">
+    <img src="assets/images/logo.svg" alt="נ.ד.ר" style="filter:brightness(0) invert(1)">
+
+    <select class="page-pick" id="pagePick" aria-label="בחירת עמוד">
+      <option value="index.html">דף הבית</option>
+      <option value="horizontal-drilling.html">קידוחים אופקיים</option>
+      <option value="excavation.html">חפירות</option>
+      <option value="development.html">פיתוח</option>
+      <option value="mapping.html">מיפוי</option>
+      <option value="heavy-support.html">תימוך כבד</option>
+    </select>
+
+    <div class="spacer"></div>
+
+    <button class="btn save-btn" id="saveBtn" disabled>שמירה ופרסום</button>
+    <button class="logout-btn hide-sm" id="logoutBtn">יציאה</button>
+  </div>
+
+  <div class="hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path>
+      <circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>
+      <strong>לחצו על כל טקסט באתר</strong> כדי לשנות אותו, או <strong>על כל תמונה</strong> כדי להחליף אותה.
+      בסיום לחצו על "שמירה ופרסום".
+    </span>
+  </div>
+
+  <div class="body">
+    <div class="stage">
+      <div class="stage-loading" id="stageLoading">
+        <div>
+          <div class="spinner"></div>
+          טוען את האתר...
+        </div>
+      </div>
+      <iframe id="stage" title="תצוגת האתר"></iframe>
+    </div>
+
+    <aside class="changes">
+      <h2>שינויים שלא נשמרו <span id="changeCount"></span></h2>
+      <div class="changes-list" id="changesList">
+        <div class="changes-empty" id="changesEmpty">
+          עדיין לא ביצעתם שינויים.<br>
+          כל שינוי שתעשו יופיע כאן, ותוכלו לבטל אותו לפני השמירה.
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="filePicker" accept="image/*" hidden>
+
+<script src="assets/js/admin.js?v=20261228"></script>
+</body>
+</html>
