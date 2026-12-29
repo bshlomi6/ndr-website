@@ -146,8 +146,6 @@
   function openApp() {
     loginScreen.style.display = 'none';
     app.classList.add('show');
-    // שער הסיסמה של האתר מזהה את הדגל הזה ולא חוסם את התצוגה בעורך
-    try { sessionStorage.setItem('ndr-gate-ok', '1'); } catch (e) {}
     loadPage(pagePick.value);
   }
 

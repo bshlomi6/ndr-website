@@ -34,8 +34,8 @@
     MARK: 1, SUP: 1, SUB: 1, CODE: 1, TIME: 1, SVG: 1, USE: 1, PATH: 1
   };
 
-  // אזורים שלא נוגעים בהם: מסך הסיסמה, הפרילודר, והעורך עצמו
-  var SKIP_CLOSEST = '#ndrGate, #preloader, #scrollProgress, [data-ned-skip], .ned-admin-ui';
+  // אזורים שלא נוגעים בהם: הפרילודר, פס ההתקדמות, והעורך עצמו
+  var SKIP_CLOSEST = '#preloader, #scrollProgress, [data-ned-skip], .ned-admin-ui';
 
   function isSkipped(el) {
     return !!(el.closest && el.closest(SKIP_CLOSEST));
